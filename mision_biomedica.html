@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102f40">
+<title>Misión Biomédica</title>
+<style>
+:root{--bg:#f3f7f7;--ink:#163344;--muted:#637985;--card:#fff;--line:#dce7e8;--teal:#087f73;--mint:#dff5ee;--navy:#102f40}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:760px;margin:auto;padding:18px 16px 40px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-size:13px;font-weight:800;letter-spacing:.08em}
+.logo{display:flex;align-items:center;gap:9px}.logoicon{background:#d9f1eb;border-radius:12px;padding:9px;font-size:22px}
+.hero{background:linear-gradient(135deg,#102f40,#087f73);color:#fff;border-radius:24px;padding:28px 24px;margin-bottom:16px}
+.kicker{font-size:11px;letter-spacing:.15em;font-weight:900;color:#8ee3cd}.hero h1{font-size:clamp(32px,8vw,48px);line-height:1.02;margin:12px 0}.hero p{color:#d9eeeb;line-height:1.5;margin-bottom:20px}
+.pills{display:flex;gap:8px;flex-wrap:wrap}.pill{background:#ffffff20;padding:7px 11px;border-radius:30px;font-size:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:19px;margin:14px 0;box-shadow:0 5px 18px #173b4309}
+h2{font-size:20px;margin:0 0 12px}.muted{color:var(--muted)}.stations{display:grid;gap:10px}.station{display:flex;gap:13px;align-items:center;padding:12px;background:#f7fafa;border-radius:13px}.emoji{font-size:25px}.station b{display:block;font-size:14px}.station small{color:var(--muted)}
+button{font:inherit;cursor:pointer}.primary{width:100%;border:0;background:var(--teal);color:white;padding:15px;border-radius:13px;font-weight:800;margin-top:10px}.secondary{width:100%;border:1px solid var(--line);background:white;color:var(--ink);padding:13px;border-radius:13px;font-weight:700;margin-top:9px}
+.hidden{display:none!important}.bar{height:8px;background:#e2ebeb;border-radius:20px;overflow:hidden;margin:12px 0}.bar>div{height:100%;width:0;background:#12a184;transition:.25s}
+.meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-weight:700}.tag{color:var(--teal);font-size:11px;font-weight:900;letter-spacing:.12em;margin-bottom:12px}
+.question{font-size:22px;line-height:1.25;font-weight:800;margin:8px 0 18px}.answers{display:grid;gap:10px}.answer{border:1.5px solid var(--line);background:white;color:var(--ink);border-radius:13px;text-align:left;padding:14px;font-size:15px}.answer.correct{border-color:#15966c;background:#e6f7f0}.answer.wrong{border-color:#d65b55;background:#fff0ef}.answer:disabled{cursor:default}
+.feedback{padding:14px;border-radius:13px;background:#eef6f5;margin-top:13px;font-size:14px;line-height:1.45}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#f3f8f7;padding:15px;border-radius:13px;text-align:center}.stat strong{display:block;font-size:25px}.resultrow{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+footer{text-align:center;color:var(--muted);font-size:11px;margin-top:22px}
+@media(min-width:600px){.wrap{padding-top:28px}.hero{padding:36px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><div class="logo"><span class="logoicon">🧬</span><span>MISIÓN BIOMÉDICA</span></div><span>BIOLOGÍA · 4°</span></div>
+ <section id="home">
+  <div class="hero"><div class="kicker">DEL ORGANISMO A LA CÉLULA</div><h1>Tu misión<br>empieza acá.</h1><p>Superá cuatro estaciones de desafíos científicos. Respondé, aprendé y acumulá puntos para completar la ruta de los nutrientes y la energía.</p><div class="pills"><span class="pill">4 niveles</span><span class="pill">20 preguntas</span><span class="pill">100 puntos por acierto</span></div></div>
+  <div class="card"><h2>🗺️ Estaciones de la misión</h2><div class="stations">
+   <div class="station"><span class="emoji">🐙</span><div><b>01 · Nutrición animal</b><small>Hidra, esponjas, artrópodos y aparatos bucales.</small></div></div>
+   <div class="station"><span class="emoji">🫀</span><div><b>02 · Anatomía humana</b><small>Planos, regiones abdominales, digestión y corazón.</small></div></div>
+   <div class="station"><span class="emoji">🧪</span><div><b>03 · Metabolismo celular</b><small>Anabolismo, enzimas y componentes no proteicos.</small></div></div>
+   <div class="station"><span class="emoji">⚡</span><div><b>04 · Respiración celular</b><small>Inhibición enzimática, Krebs y ATP sintetasa.</small></div></div>
+  </div></div>
+  <button class="primary" id="start">COMENZAR MISIÓN →</button>
+ </section>
+ <section id="game" class="hidden">
+  <div class="meta"><span id="level">NIVEL 1 · NUTRICIÓN ANIMAL</span><span>⭐ <b id="score">0</b> pts</span></div>
+  <div class="bar"><div id="progress"></div></div><div class="meta"><span id="counter">Pregunta 1 de 20</span><span id="pct">0%</span></div>
+  <div class="card"><div class="tag" id="stationtag">ESTACIÓN 1</div><div class="question" id="question"></div><div class="muted" style="font-size:13px">Elegí la respuesta correcta.</div></div>
+  <div class="answers" id="answers"></div><div class="feedback hidden" id="feedback"></div>
+  <button class="primary hidden" id="next">SIGUIENTE DESAFÍO →</button><button class="secondary" id="exit">Volver al menú</button>
+ </section>
+ <section id="finish" class="hidden">
+  <div class="hero" style="text-align:center"><div style="font-size:48px">🏆</div><div class="kicker">MISIÓN COMPLETADA</div><h1 id="finalscore">0 / 2000</h1><p id="grade"></p></div>
+  <div class="card"><h2>Tu rendimiento</h2><div class="stats"><div class="stat"><strong id="right">0</strong><span class="muted">Correctas</span></div><div class="stat"><strong id="wrong">0</strong><span class="muted">Incorrectas</span></div></div><div id="levelresults" style="margin-top:15px"></div></div>
+  <button class="primary" id="again">VOLVER A JUGAR ↻</button><button class="secondary" id="showreview">REVISAR RESPUESTAS</button>
+ </section>
+ <section id="review" class="hidden"><div class="card"><h2>📋 Repaso de respuestas</h2><div id="reviewlist"></div></div><button class="primary" id="back">VOLVER AL RESULTADO</button></section>
+ <footer>Juego educativo basado en la propuesta de Biología 4.º año · Misión Biomédica</footer>
+</div>
+<script>
+const levels=[
+{name:"Nutrición animal",emoji:"🐙",qs:[
+["¿Qué tipo de digestión realiza la hidra?",["Exclusivamente intracelular","Mixta: extracelular e intracelular","Exclusivamente extracelular"],1,"La hidra realiza digestión extracelular en la cavidad gastrovascular e intracelular dentro de sus células."],
+["¿Por dónde sale el agua de una esponja?",["Por el ósculo","Por los coanocitos","Por el atrio"],0,"El agua entra por los poros y sale por el ósculo."],
+["¿Qué células participan en la captura de alimento en las esponjas?",["Amebocitos","Coanocitos","Porocitos"],1,"Los coanocitos generan corrientes de agua y capturan partículas alimenticias."],
+["¿Qué aparato bucal tiene la vinchuca?",["Masticador","Lamedor-chupador","Picador-chupador"],2,"La vinchuca posee un rostro con estiletes perforadores."],
+["¿Qué característica favoreció el éxito evolutivo de los artrópodos?",["Exoesqueleto quitinoso","Ausencia de apéndices","Falta de adaptaciones"],0,"El exoesqueleto, los apéndices articulados y la metamorfosis o capacidad de vuelo favorecieron su diversidad."]
+]},
+{name:"Anatomía humana",emoji:"🫀",qs:[
+["¿Qué órgano está delimitado por el cardias y el píloro?",["Intestino grueso","Estómago","Hígado"],1,"El cardias y el píloro delimitan el estómago."],
+["¿Dónde se produce la bilis?",["Hígado","Páncreas","Estómago"],0,"El hígado produce bilis, que participa en la emulsión de grasas."],
+["¿Qué función cumple principalmente el intestino grueso?",["Absorber agua y vitaminas","Producir oxígeno","Bombear sangre"],0,"El intestino grueso absorbe agua y vitaminas."],
+["¿Qué plano divide el cuerpo en derecha e izquierda?",["Frontal","Transversal","Sagital"],2,"El plano sagital divide el cuerpo en partes derecha e izquierda."],
+["¿Qué vaso sanguíneo lleva sangre desde el corazón hacia el cuerpo?",["Vena cava","Arteria aorta","Vena pulmonar"],1,"La arteria aorta distribuye sangre desde el ventrículo izquierdo hacia el organismo."]
+]},
+{name:"Metabolismo celular",emoji:"🧪",qs:[
+["¿Qué es la gluconeogénesis?",["Síntesis de glucosa desde precursores no glucídicos","Destrucción de proteínas","Digestión de grasas"],0,"La gluconeogénesis sintetiza glucosa a partir de precursores no glucídicos."],
+["¿Por qué la gluconeogénesis es anabólica?",["Degrada moléculas complejas","Construye una molécula","No necesita reacciones"],1,"Las vías anabólicas construyen moléculas; en este caso se forma glucosa."],
+["¿Qué enzima participa en el ciclo de Calvin?",["Pepsina","Amilasa","RuBisCo"],2,"La RuBisCo participa en la fijación del CO₂ en el ciclo de Calvin."],
+["En el modelo llave-cerradura, ¿cómo es el sitio activo?",["Complementario al sustrato","Cambia siempre de forma","No reconoce sustratos"],0,"El modelo propone que el sitio activo tiene una forma complementaria al sustrato."],
+["¿Qué tipo de componente es un ion calcio que ayuda a una enzima?",["Cofactor inorgánico","Glúcido","Producto final"],0,"Los iones metálicos como Ca²⁺ pueden actuar como cofactores inorgánicos."]
+]},
+{name:"Respiración celular",emoji:"⚡",qs:[
+["¿Qué tipo de inhibición realiza el malonato sobre la succinato deshidrogenasa?",["Competitiva reversible","Irreversible","No enzimática"],0,"El malonato compite con el succinato por el sitio activo."],
+["¿Qué producto se forma normalmente cuando la succinato deshidrogenasa actúa sobre el succinato?",["Glucosa","Fumarato","Oxígeno"],1,"La reacción transforma succinato en fumarato y reduce FAD a FADH₂."],
+["¿Cómo se puede revertir la inhibición competitiva por malonato?",["Agregando más succinato","Quitando toda el agua","Agregando menos sustrato"],0,"Una mayor concentración de succinato puede competir con el malonato por el sitio activo."],
+["¿Qué ocurre cuando los organofosforados inhiben la acetilcolinesterasa?",["Se interrumpe toda digestión","Se acumula acetilcolina y aumenta la actividad nerviosa","Se produce más bilis"],1,"Al inhibirse la enzima, la acetilcolina no se degrada normalmente y se altera la señal nerviosa."],
+["¿Qué parte de la ATP sintetasa bloquea la oligomicina?",["F₀","F₁","El núcleo"],0,"La oligomicina bloquea el canal de protones F₀ e impide la formación normal de ATP."]
+]}
+];
+let idx=0,score=0,answers=[],locked=false;
+const $=id=>document.getElementById(id);
+function page(name){["home","game","finish","review"].forEach(x=>$(x).classList.toggle("hidden",x!==name))}
+function start(){idx=0;score=0;answers=[];locked=false;page("game");render()}
+function render(){
+ let li=Math.floor(idx/5),q=levels[li].qs[idx%5],pct=Math.round(idx/20*100);
+ $("level").textContent=`NIVEL ${li+1} · ${levels[li].name.toUpperCase()}`;
+ $("score").textContent=score;$("counter").textContent=`Pregunta ${idx+1} de 20`;
+ $("pct").textContent=pct+"%";$("progress").style.width=pct+"%";
+ $("stationtag").textContent=`${levels[li].emoji} ESTACIÓN ${li+1}`;
+ $("question").textContent=q[0];$("answers").innerHTML="";
+ $("feedback").classList.add("hidden");$("next").classList.add("hidden");locked=false;
+ q[1].forEach((a,i)=>{let b=document.createElement("button");b.className="answer";b.textContent=String.fromCharCode(65+i)+". "+a;b.onclick=()=>choose(i);$("answers").appendChild(b)});
+}
+function choose(n){
+ if(locked)return;locked=true;let li=Math.floor(idx/5),q=levels[li].qs[idx%5],ok=n===q[2];if(ok)score+=100;
+ answers.push({question:q[0],chosen:q[1][n],correct:q[1][q[2]],ok,explain:q[3]});
+ [...$("answers").children].forEach((b,i)=>{b.disabled=true;if(i===q[2])b.classList.add("correct");else if(i===n)b.classList.add("wrong")});
+ $("score").textContent=score;$("feedback").classList.remove("hidden");
+ $("feedback").innerHTML=`<b>${ok?"¡Correcto! +100 puntos 🎉":"No es correcto. ¡A seguir!"}</b><br><span>${q[3]}</span>`;
+ $("next").classList.remove("hidden");$("next").textContent=idx===19?"VER RESULTADO 🏆":"SIGUIENTE DESAFÍO →";
+}
+function next(){if(!locked)return;if(idx<19){idx++;render()}else finish()}
+function finish(){
+ page("finish");$("finalscore").textContent=score+" / 2000";
+ let right=answers.filter(a=>a.ok).length;$("right").textContent=right;$("wrong").textContent=20-right;
+ $("grade").textContent=right===20?"¡Perfecto! Dominaste todas las estaciones.":right>=15?"¡Excelente trabajo!":right>=10?"¡Buen trabajo! Seguí repasando.":"¡Misión cumplida! Repasá las explicaciones y volvé a intentarlo.";
+ $("levelresults").innerHTML=levels.map((l,i)=>{let r=answers.slice(i*5,i*5+5).filter(a=>a.ok).length;return `<div class="resultrow"><span>${l.emoji} ${l.name}</span><b>${r}/5 correctas</b></div>`}).join("");
+}
+function review(){page("review");$("reviewlist").innerHTML=answers.map((a,i)=>`<div class="resultrow" style="display:block"><b>${i+1}. ${a.question}</b><div style="color:${a.ok?'#13845e':'#c14b45'};margin-top:5px">${a.ok?'✓':'✗'} Tu respuesta: ${a.chosen}</div><div style="margin-top:4px">Correcta: <b>${a.correct}</b></div><div class="muted" style="margin-top:5px">${a.explain}</div></div>`).join("")}
+$("start").onclick=start;$("next").onclick=next;$("exit").onclick=()=>page("home");$("again").onclick=start;$("showreview").onclick=review;$("back").onclick=()=>page("finish");
+})();
+</script>
+</body>
+</html>
